@@ -1,0 +1,24 @@
+# Maven & Build output
+target/
+**/target/
+*.class
+*.jar
+*.war
+
+# IDE & Editor files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS / Temporary
+.DS_Store
+Thumbs.db
+*.log
+
+# R workspace data
+.Rhistory
+.RData
+.Ruserdata

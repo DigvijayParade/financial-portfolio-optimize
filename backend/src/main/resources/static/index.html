@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Optimizer Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                <div class="logo-text">Optimizer<strong>ONE</strong></div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" id="navDashboard" class="nav-item active">
+                    <i class="fa-solid fa-house"></i> Dashboard
+                </a>
+                <a href="#" id="navAssetLibrary" class="nav-item">
+                    <i class="fa-solid fa-book-open"></i> Asset Library
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search assets...">
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn-outline"><i class="fa-solid fa-bolt"></i> Live Dashboard</button>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div id="dashboardView">
+                <div class="dashboard-header">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>An exciting optimization exercise is waiting for you</p>
+                    </div>
+                    
+                    <div class="upload-section">
+                        <div class="budget-input-wrapper">
+                            <span class="currency">₹</span>
+                            <input type="number" id="budgetInput" value="50000" min="10000" step="5000" placeholder="Budget">
+                        </div>
+                        <button id="runOptBtn" class="btn-outline" style="display:none;">
+                            <i class="fa-solid fa-play"></i> Re-Optimize
+                        </button>
+                        <label class="custom-file-upload btn-primary">
+                            <input type="file" id="csvFileInput" accept=".csv" />
+                            <i class="fa-solid fa-upload"></i> Upload CSV & Optimize
+                        </label>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <!-- DP Card -->
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-title"><i class="fa-solid fa-trophy" style="color: #6B21A8;"></i> DP Optimal</div>
+                            <i class="fa-solid fa-square-arrow-up-right" style="color: #9CA3AF;"></i>
+                        </div>
+                        <div class="kpi-value">
+                            <span id="dpProfit">₹0</span>
+                            <span class="badge-green" id="dpTime">+0ms</span>
+                        </div>
+                        <div class="kpi-subtext">Budget Spent: <span id="dpCost">₹0</span></div>
+                    </div>
+
+                    <!-- Greedy Card -->
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-title"><i class="fa-solid fa-medal" style="color: #8B5CF6;"></i> Greedy ROI</div>
+                            <i class="fa-solid fa-square-arrow-up-right" style="color: #9CA3AF;"></i>
+                        </div>
+                        <div class="kpi-value">
+                            <span id="greedyProfit">₹0</span>
+                            <span class="badge-green" id="greedyTime">+0ms</span>
+                        </div>
+                        <div class="kpi-subtext">Budget Spent: <span id="greedyCost">₹0</span></div>
+                    </div>
+
+                    <!-- Diversified Card -->
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-title"><i class="fa-solid fa-fire" style="color: #F59E0B;"></i> Diversified</div>
+                            <i class="fa-solid fa-square-arrow-up-right" style="color: #9CA3AF;"></i>
+                        </div>
+                        <div class="kpi-value">
+                            <span id="divProfit">₹0</span>
+                            <span class="badge-green" id="divTime">+0ms</span>
+                        </div>
+                        <div class="kpi-subtext">Budget Spent: <span id="divCost">₹0</span></div>
+                    </div>
+                </div>
+
+                <!-- Chart Section -->
+                <div class="chart-section">
+                    <div class="chart-header">
+                        <div>
+                            <h2>Rank & Score Progress</h2>
+                            <p>Expected profit comparison across algorithms</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="profitChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asset Library View -->
+            <div id="assetLibraryView" style="display: none;">
+                <div class="dashboard-header">
+                    <div>
+                        <h1>Asset Library</h1>
+                        <p>Uploaded market assets & data properties</p>
+                    </div>
+                </div>
+                <div class="chart-section" style="padding: 20px;">
+                    <div id="noAssetsMsg" style="text-align: center; color: var(--text-muted); padding: 40px;">
+                        <i class="fa-solid fa-folder-open" style="font-size: 48px; margin-bottom: 16px;"></i>
+                        <p>No assets uploaded yet. Please upload a CSV on the Dashboard.</p>
+                    </div>
+                    <div id="assetsTableContainer" style="display: none; overflow-x: auto;">
+                        <table class="custom-table" id="assetsTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Asset Name</th>
+                                    <th>Price (₹)</th>
+                                    <th>Expected Return (₹)</th>
+                                    <th>ROI Ratio</th>
+                                </tr>
+                            </thead>
+                            <tbody id="assetsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
