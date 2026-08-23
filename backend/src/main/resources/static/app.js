@@ -1,9 +1,7 @@
-let profitChart = null;
 let currentFile = null;
 let currentAssets = [];
 
 document.addEventListener("DOMContentLoaded", () => {
-    initChart();
     setupNavigation();
 
     const fileInput = document.getElementById("csvFileInput");
@@ -112,12 +110,15 @@ function parseCSV(file) {
         
         for (let i = 1; i < lines.length; i++) {
             const cols = lines[i].split(",");
-            if (cols.length >= 3) {
+            if (cols.length >= 5) {
                 const name = cols[0].trim();
                 const price = parseFloat(cols[1].trim());
                 const expectedReturn = parseFloat(cols[2].trim());
+                const returnTime = parseFloat(cols[3].trim());
+                const riskLevel = parseFloat(cols[4].trim());
+                
                 if (!isNaN(price) && !isNaN(expectedReturn)) {
-                    currentAssets.push({ name, price, expectedReturn });
+                    currentAssets.push({ name, price, expectedReturn, returnTime, riskLevel });
                 }
             }
         }
@@ -156,70 +157,24 @@ function renderAssetTable(query = "") {
     assetsTableContainer.style.display = "block";
 
     tbody.innerHTML = filteredAssets.map((asset, idx) => {
-        const roi = (asset.expectedReturn / asset.price).toFixed(2);
+        let riskColor = "var(--success)";
+        if (asset.riskLevel > 3) riskColor = "#F59E0B";
+        if (asset.riskLevel > 6) riskColor = "#EF4444";
+        
         return `
             <tr>
                 <td>${idx + 1}</td>
                 <td><strong>${asset.name}</strong></td>
                 <td>₹${asset.price.toLocaleString('en-IN')}</td>
                 <td>₹${asset.expectedReturn.toLocaleString('en-IN')}</td>
-                <td><span class="badge-green">${roi}x</span></td>
+                <td>${asset.returnTime} mo</td>
+                <td><span style="font-weight: 600; color: ${riskColor}">${asset.riskLevel} / 10</span></td>
             </tr>
         `;
     }).join("");
 }
 
-function initChart() {
-    const ctx = document.getElementById('profitChart').getContext('2d');
-    
-    profitChart = new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: ['DP Optimal', 'Greedy ROI', 'Diversified'],
-            datasets: [{
-                label: 'Expected Profit (₹)',
-                data: [0, 0, 0],
-                backgroundColor: [
-                    '#6B21A8',
-                    '#8B5CF6',
-                    '#F59E0B'
-                ],
-                borderRadius: 8,
-                barPercentage: 0.5
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { display: false },
-                tooltip: {
-                    callbacks: {
-                        label: function(context) {
-                            return '₹' + context.parsed.y.toLocaleString();
-                        }
-                    }
-                }
-            },
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    grid: { color: '#F3F4F6' },
-                    border: { display: false },
-                    ticks: {
-                        callback: function(value) { return '₹' + value.toLocaleString(); },
-                        color: '#6B7280'
-                    }
-                },
-                x: {
-                    grid: { display: false },
-                    border: { display: false },
-                    ticks: { color: '#6B7280', font: { weight: 600 } }
-                }
-            }
-        }
-    });
-}
+
 
 function updateDashboard(data) {
     const fmt = (num) => Number(num).toLocaleString('en-IN');
@@ -227,23 +182,24 @@ function updateDashboard(data) {
     // DP Card
     document.getElementById("dpProfit").innerText = '₹' + fmt(data.dp.profit);
     document.getElementById("dpCost").innerText = '₹' + fmt(data.dp.cost);
-    document.getElementById("dpTime").innerText = '+' + data.dp.time.toFixed(2) + 'ms';
+    document.getElementById("dpBadge").innerText = data.dp.metricBadge;
     
     // Greedy Card
     document.getElementById("greedyProfit").innerText = '₹' + fmt(data.greedy.profit);
     document.getElementById("greedyCost").innerText = '₹' + fmt(data.greedy.cost);
-    document.getElementById("greedyTime").innerText = '+' + data.greedy.time.toFixed(2) + 'ms';
+    document.getElementById("greedyBadge").innerText = data.greedy.metricBadge;
     
     // Diversified Card
     document.getElementById("divProfit").innerText = '₹' + fmt(data.div.profit);
     document.getElementById("divCost").innerText = '₹' + fmt(data.div.cost);
-    document.getElementById("divTime").innerText = '+' + data.div.time.toFixed(2) + 'ms';
+    document.getElementById("divBadge").innerText = data.div.metricBadge;
     
-    // Chart
-    profitChart.data.datasets[0].data = [
-        data.dp.profit,
-        data.greedy.profit,
-        data.div.profit
-    ];
-    profitChart.update();
+    // Show selected assets
+    document.getElementById("selectedAssetsSection").style.display = "flex";
+    
+    const createList = (names) => names.map(n => `<li><i class="fa-solid fa-check" style="color: var(--success); margin-right: 8px;"></i>${n}</li>`).join("");
+    
+    document.getElementById("dpAssetList").innerHTML = createList(data.dp.rawNames || []);
+    document.getElementById("greedyAssetList").innerHTML = createList(data.greedy.rawNames || []);
+    document.getElementById("divAssetList").innerHTML = createList(data.div.rawNames || []);
 }

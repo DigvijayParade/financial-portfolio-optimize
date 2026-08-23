@@ -37,8 +37,10 @@ public class OptimizationController {
                 String name = record.get("Name");
                 int price = (int) Double.parseDouble(record.get("Price"));
                 int expectedReturn = (int) Double.parseDouble(record.get("ExpectedReturn"));
+                int returnTime = (int) Double.parseDouble(record.get("ReturnTime"));
+                int riskLevel = (int) Double.parseDouble(record.get("RiskLevel"));
                 
-                assets.add(new Asset(name, price, expectedReturn));
+                assets.add(new Asset(name, price, expectedReturn, returnTime, riskLevel));
             }
 
             OptimizationResponse response = optimizerService.optimize(assets, budget);

@@ -6,13 +6,13 @@ public class OptimizationResult {
     private double profit;
     private double cost;
     private List<String> rawNames;
-    private double time; // milliseconds
+    private String metricBadge;
 
-    public OptimizationResult(double profit, double cost, List<String> rawNames, double time) {
+    public OptimizationResult(double profit, double cost, List<String> rawNames, String metricBadge) {
         this.profit = profit;
         this.cost = cost;
         this.rawNames = rawNames;
-        this.time = time;
+        this.metricBadge = metricBadge;
     }
 
     public double getProfit() { return profit; }
@@ -24,6 +24,6 @@ public class OptimizationResult {
     public List<String> getRawNames() { return rawNames; }
     public void setRawNames(List<String> rawNames) { this.rawNames = rawNames; }
 
-    public double getTime() { return time; }
-    public void setTime(double time) { this.time = time; }
+    public String getMetricBadge() { return metricBadge; }
+    public void setMetricBadge(String metricBadge) { this.metricBadge = metricBadge; }
 }

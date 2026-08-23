@@ -298,8 +298,17 @@ body {
     align-items: center;
     gap: 8px;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 16px;
     color: var(--text-muted);
+}
+
+.kpi-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    flex-grow: 1;
 }
 
 .kpi-value {
@@ -373,6 +382,49 @@ body {
     position: relative;
     height: 300px;
     width: 100%;
+}
+
+/* Asset Lists */
+.assets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    width: 100%;
+}
+
+.asset-list-card {
+    background-color: var(--bg-main);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    border: 1px solid var(--border-color);
+}
+
+.asset-list-card h3 {
+    font-size: 15px;
+    color: var(--text-main);
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.asset-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.asset-list li {
+    font-size: 13px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+}
+.asset-list li:last-child {
+    border-bottom: none;
 }
 
 /* Table Styling */

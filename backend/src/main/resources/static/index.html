@@ -69,12 +69,13 @@
                     <!-- DP Card -->
                     <div class="kpi-card">
                         <div class="kpi-card-header">
-                            <div class="kpi-title"><i class="fa-solid fa-trophy" style="color: #6B21A8;"></i> DP Optimal</div>
+                            <div class="kpi-title"><i class="fa-solid fa-trophy" style="color: #6B21A8;"></i> Maximum Profit</div>
                             <i class="fa-solid fa-square-arrow-up-right" style="color: #9CA3AF;"></i>
                         </div>
+                        <p class="kpi-desc">Checks every combination to guarantee the absolute highest return. Takes slightly longer, but gives the perfect answer.</p>
                         <div class="kpi-value">
                             <span id="dpProfit">₹0</span>
-                            <span class="badge-green" id="dpTime">+0ms</span>
+                            <span class="badge-green" id="dpBadge">Max Profit</span>
                         </div>
                         <div class="kpi-subtext">Budget Spent: <span id="dpCost">₹0</span></div>
                     </div>
@@ -82,12 +83,13 @@
                     <!-- Greedy Card -->
                     <div class="kpi-card">
                         <div class="kpi-card-header">
-                            <div class="kpi-title"><i class="fa-solid fa-medal" style="color: #8B5CF6;"></i> Greedy ROI</div>
+                            <div class="kpi-title"><i class="fa-solid fa-medal" style="color: #8B5CF6;"></i> Smart & Fast</div>
                             <i class="fa-solid fa-square-arrow-up-right" style="color: #9CA3AF;"></i>
                         </div>
+                        <p class="kpi-desc">Grabs the best deals first by ranking items by their value. Buys straight down the list, giving a great profit almost instantly.</p>
                         <div class="kpi-value">
                             <span id="greedyProfit">₹0</span>
-                            <span class="badge-green" id="greedyTime">+0ms</span>
+                            <span class="badge-green" id="greedyBadge">Avg Return: --</span>
                         </div>
                         <div class="kpi-subtext">Budget Spent: <span id="greedyCost">₹0</span></div>
                     </div>
@@ -95,27 +97,39 @@
                     <!-- Diversified Card -->
                     <div class="kpi-card">
                         <div class="kpi-card-header">
-                            <div class="kpi-title"><i class="fa-solid fa-fire" style="color: #F59E0B;"></i> Diversified</div>
+                            <div class="kpi-title"><i class="fa-solid fa-fire" style="color: #F59E0B;"></i> Play It Safe</div>
                             <i class="fa-solid fa-square-arrow-up-right" style="color: #9CA3AF;"></i>
                         </div>
+                        <p class="kpi-desc">Buys the widest variety of items possible. Spreads your money around so you aren't risking your budget on a few choices.</p>
                         <div class="kpi-value">
                             <span id="divProfit">₹0</span>
-                            <span class="badge-green" id="divTime">+0ms</span>
+                            <span class="badge-green" id="divBadge">Avg Risk: --</span>
                         </div>
                         <div class="kpi-subtext">Budget Spent: <span id="divCost">₹0</span></div>
                     </div>
                 </div>
 
-                <!-- Chart Section -->
-                <div class="chart-section">
+                <!-- Selected Assets Section -->
+                <div class="chart-section" id="selectedAssetsSection" style="display: none; margin-top: 24px;">
                     <div class="chart-header">
                         <div>
-                            <h2>Rank & Score Progress</h2>
-                            <p>Expected profit comparison across algorithms</p>
+                            <h2>Selected Companies</h2>
+                            <p>Here are the specific companies chosen by each strategy</p>
                         </div>
                     </div>
-                    <div class="chart-container">
-                        <canvas id="profitChart"></canvas>
+                    <div class="assets-grid">
+                        <div class="asset-list-card">
+                            <h3>Maximum Profit</h3>
+                            <ul id="dpAssetList" class="asset-list"></ul>
+                        </div>
+                        <div class="asset-list-card">
+                            <h3>Smart & Fast</h3>
+                            <ul id="greedyAssetList" class="asset-list"></ul>
+                        </div>
+                        <div class="asset-list-card">
+                            <h3>Play It Safe</h3>
+                            <ul id="divAssetList" class="asset-list"></ul>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -141,7 +155,8 @@
                                     <th>Asset Name</th>
                                     <th>Price (₹)</th>
                                     <th>Expected Return (₹)</th>
-                                    <th>ROI Ratio</th>
+                                    <th>Return Time</th>
+                                    <th>Risk Level</th>
                                 </tr>
                             </thead>
                             <tbody id="assetsTableBody">
