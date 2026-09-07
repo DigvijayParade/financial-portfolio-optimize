@@ -1,16 +1,18 @@
 # ── Stage 1: Build the JAR ───────────────────────────────────────────────────
 FROM eclipse-temurin:17-jdk-alpine AS build
+
+# Install Maven (avoids needing the mvnw Linux wrapper)
+RUN apk add --no-cache maven
+
 WORKDIR /app
 
-# Copy Maven wrapper and pom first (for dependency caching)
-COPY mvnw .
-COPY .mvn .mvn
+# Copy pom first for dependency caching
 COPY pom.xml .
-RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+RUN mvn dependency:go-offline -q
 
 # Copy source and build
 COPY src src
-RUN ./mvnw clean package -DskipTests -q
+RUN mvn clean package -DskipTests -q
 
 # ── Stage 2: Run the JAR ─────────────────────────────────────────────────────
 FROM eclipse-temurin:17-jre-alpine
