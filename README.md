@@ -1,11 +1,22 @@
 # 📈 Financial Portfolio Optimizer
 
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-2.7-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
-[![Java](https://img.shields.io/badge/Java-8+-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
 [![Apache Maven](https://img.shields.io/badge/Apache_Maven-3.8+-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)](https://maven.apache.org/)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-🚀%20View%20App-brightgreen?style=for-the-badge)](#-deployment--live-demo)
+[![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-View%20App-7C3AED?style=for-the-badge)](https://financial-portfolio-optimize.onrender.com)
 
-> A high-performance **Spring Boot** web application that optimizes financial asset allocation under budget constraints using **Knapsack Dynamic Programming**, **Greedy Heuristics**, and **Diversification Strategies**.
+<div align="center">
+
+### 👉 [**Click Here to Try the Live Demo →**](https://financial-portfolio-optimize.onrender.com)
+
+> ⚠️ Hosted on Render free tier — may take **~30 seconds** to wake up on first visit.
+
+</div>
+
+---
+
+> A high-performance **Spring Boot** web application that optimizes financial asset allocation under budget constraints using **Knapsack Dynamic Programming**, **Greedy Heuristics**, and **Risk-Safe Strategies**.
 
 ---
 
