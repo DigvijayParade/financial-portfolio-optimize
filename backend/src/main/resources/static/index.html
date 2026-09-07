@@ -57,6 +57,9 @@
                         <button id="runOptBtn" class="btn-outline" style="display:none;">
                             <i class="fa-solid fa-play"></i> Re-Optimize
                         </button>
+                        <button id="downloadSampleBtn" class="btn-outline">
+                            <i class="fa-solid fa-download"></i> Sample CSV
+                        </button>
                         <label class="custom-file-upload btn-primary">
                             <input type="file" id="csvFileInput" accept=".csv" />
                             <i class="fa-solid fa-upload"></i> Upload CSV & Optimize
@@ -106,6 +109,19 @@
                             <span class="badge-green" id="divBadge">Avg Risk: --</span>
                         </div>
                         <div class="kpi-subtext">Budget Spent: <span id="divCost">₹0</span></div>
+                    </div>
+                </div>
+
+                <!-- Bar Chart Section -->
+                <div class="chart-section" id="chartSection" style="display: none; margin-top: 24px;">
+                    <div class="chart-header">
+                        <div>
+                            <h2>Strategy Comparison</h2>
+                            <p>Expected profit returned by each optimization strategy</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="profitChart"></canvas>
                     </div>
                 </div>
 
@@ -167,6 +183,12 @@
             </div>
             
         </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" style="display:none; position:fixed; inset:0; background:rgba(249,250,251,0.85); z-index:9999; flex-direction:column; align-items:center; justify-content:center; gap:16px;">
+        <div class="spinner"></div>
+        <p style="font-weight:600; font-size:15px; color:#7C3AED;">Optimizing your portfolio...</p>
     </div>
     
     <script src="app.js"></script>
